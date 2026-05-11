@@ -1,249 +1,349 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Schechter Europe Trip 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --cph: #2D5F8A; --bud: #8A4A2D; --vie: #2D6B4A; --prg: #6B2D6B;
-  --cph-light: #E8F2FA; --bud-light: #FAF0EB; --vie-light: #EBF5F0; --prg-light: #F5EBF5;
-  --bg: #FAF8F4; --card: #FFFFFF; --text: #1A1A1A; --muted: #6B6B6B; --border: #E5E0D8;
-  --accent: #C4973A; --danger: #C94040;
+
+[data-theme="light"] {
+  --bg: #F6F9FC;
+  --surface: #FFFFFF;
+  --surface2: #F6F9FC;
+  --border: #E3E8EF;
+  --border2: #C8D0DB;
+  --text: #0A2540;
+  --text2: #425466;
+  --text3: #697386;
+  --accent: #635BFF;
+  --accent-light: #EEF0FF;
+  --success: #09825D;
+  --success-bg: #CBFBEF;
+  --warn: #B54708;
+  --warn-bg: #FEF6EE;
+  --danger: #C0392B;
+  --danger-bg: #FEF2F2;
+  --cph: #1A56DB; --cph-bg: #EBF5FF;
+  --bud: #9F580A; --bud-bg: #FEF6EE;
+  --vie: #057A55; --vie-bg: #ECFDF5;
+  --prg: #7E3AF2; --prg-bg: #F5F3FF;
+  --transit: #374151; --transit-bg: #F3F4F6;
+  --header-bg: #0A2540;
+  --header-text: #FFFFFF;
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04);
 }
-body { font-family: "DM Sans", sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
-.header { background: var(--text); color: white; padding: 2rem 1.5rem 1.5rem; position: relative; overflow: hidden; }
-.header::before { content: ""; position: absolute; top: -40px; right: -40px; width: 200px; height: 200px; border: 1px solid rgba(255,255,255,0.08); border-radius: 50%; }
-.header h1 { font-family: "Playfair Display", serif; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; }
-.header p { color: rgba(255,255,255,0.55); font-size: 0.8rem; margin-top: 0.3rem; font-weight: 300; }
-.route-pills { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; align-items: center; }
-.route-pill { font-size: 0.7rem; font-weight: 500; padding: 0.25rem 0.7rem; border-radius: 20px; }
-.route-arrow { color: rgba(255,255,255,0.3); font-size: 0.7rem; }
-.pill-cph { background: var(--cph); color: white; }
-.pill-bud { background: var(--bud); color: white; }
-.pill-vie { background: var(--vie); color: white; }
-.pill-prg { background: var(--prg); color: white; }
-.deadline-badge { margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(201,64,64,0.2); border: 1px solid rgba(201,64,64,0.4); color: #FF9090; padding: 0.25rem 0.7rem; border-radius: 4px; font-size: 0.7rem; }
-.sync-bar { background: white; border-bottom: 1px solid var(--border); padding: 0.4rem 1rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.72rem; color: var(--muted); }
-.sync-dot { width: 7px; height: 7px; border-radius: 50%; background: #ccc; flex-shrink: 0; }
-.sync-dot.ok { background: #4CAF50; }
+
+[data-theme="dark"] {
+  --bg: #0D1117;
+  --surface: #161B22;
+  --surface2: #1C2128;
+  --border: #30363D;
+  --border2: #484F58;
+  --text: #E6EDF3;
+  --text2: #8B949E;
+  --text3: #6E7681;
+  --accent: #7C71FF;
+  --accent-light: #1C1A3A;
+  --success: #3FB950;
+  --success-bg: #0D2519;
+  --warn: #D29922;
+  --warn-bg: #2D1F00;
+  --danger: #F85149;
+  --danger-bg: #2D0F0E;
+  --cph: #58A6FF; --cph-bg: #0D1F3C;
+  --bud: #E3B341; --bud-bg: #2D1F00;
+  --vie: #3FB950; --vie-bg: #0D2519;
+  --prg: #BC8CFF; --prg-bg: #1D1040;
+  --transit: #8B949E; --transit-bg: #1C2128;
+  --header-bg: #010409;
+  --header-text: #E6EDF3;
+  --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 1px 2px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.4), 0 2px 4px rgba(0,0,0,0.3);
+}
+
+body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 14px; line-height: 1.5; transition: background 0.2s, color 0.2s; }
+
+.header { background: var(--header-bg); color: var(--header-text); padding: 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.header-inner { max-width: 960px; margin: 0 auto; padding: 1.25rem 1.5rem; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
+.header-left h1 { font-size: 1.1rem; font-weight: 600; letter-spacing: -0.02em; color: var(--header-text); }
+.header-left p { font-size: 0.75rem; color: rgba(255,255,255,0.45); margin-top: 0.15rem; font-weight: 400; }
+.header-right { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+.theme-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.7); padding: 0.35rem 0.75rem; border-radius: 6px; font-family: "Inter", sans-serif; font-size: 0.72rem; font-weight: 500; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.theme-btn:hover { background: rgba(255,255,255,0.14); color: white; }
+
+.route-bar { background: rgba(255,255,255,0.04); border-top: 1px solid rgba(255,255,255,0.06); padding: 0.6rem 1.5rem; }
+.route-bar-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.route-pill { font-size: 0.68rem; font-weight: 500; padding: 0.2rem 0.6rem; border-radius: 4px; letter-spacing: 0.01em; font-family: "JetBrains Mono", monospace; }
+.route-arrow { color: rgba(255,255,255,0.25); font-size: 0.65rem; }
+.pill-cph { background: rgba(26,86,219,0.3); color: #93C5FD; border: 1px solid rgba(26,86,219,0.4); }
+.pill-bud { background: rgba(159,88,10,0.3); color: #FCD34D; border: 1px solid rgba(159,88,10,0.4); }
+.pill-vie { background: rgba(5,122,85,0.3); color: #6EE7B7; border: 1px solid rgba(5,122,85,0.4); }
+.pill-prg { background: rgba(126,58,242,0.3); color: #C4B5FD; border: 1px solid rgba(126,58,242,0.4); }
+
+.deadline-bar { background: rgba(201,64,64,0.12); border-top: 1px solid rgba(201,64,64,0.2); padding: 0.45rem 1.5rem; }
+.deadline-bar-inner { max-width: 960px; margin: 0 auto; font-size: 0.72rem; color: #FCA5A5; display: flex; align-items: center; gap: 0.5rem; }
+.deadline-dot { width: 6px; height: 6px; border-radius: 50%; background: #F87171; flex-shrink: 0; }
+
+.sync-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0.35rem 1.5rem; }
+.sync-bar-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; gap: 0.5rem; font-size: 0.7rem; color: var(--text3); }
+.sync-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border2); flex-shrink: 0; }
+.sync-dot.ok { background: var(--success); }
 .sync-dot.err { background: var(--danger); }
 .sync-dot.loading { background: var(--accent); animation: blink 1s infinite; }
-@keyframes blink { 0%,100%{opacity:0.4} 50%{opacity:1} }
-.tabs { display: flex; background: white; border-bottom: 1px solid var(--border); overflow-x: auto; }
-.tab { padding: 0.75rem 1.2rem; font-size: 0.8rem; font-weight: 500; cursor: pointer; border-bottom: 2px solid transparent; color: var(--muted); white-space: nowrap; transition: all 0.15s; }
-.tab.active { color: var(--text); border-bottom-color: var(--accent); }
-.tab:hover:not(.active) { color: var(--text); background: var(--bg); }
-.view { display: none; padding: 1rem 1rem 4rem; }
+@keyframes blink { 0%,100%{opacity:0.3} 50%{opacity:1} }
+.refresh-btn { margin-left: auto; background: none; border: 1px solid var(--border); border-radius: 4px; padding: 0.15rem 0.5rem; font-size: 0.68rem; cursor: pointer; color: var(--text3); font-family: "Inter", sans-serif; transition: all 0.1s; }
+.refresh-btn:hover { border-color: var(--border2); color: var(--text2); }
+
+.nav { background: var(--surface); border-bottom: 1px solid var(--border); }
+.nav-inner { max-width: 960px; margin: 0 auto; display: flex; overflow-x: auto; }
+.tab { padding: 0.75rem 1.1rem; font-size: 0.78rem; font-weight: 500; cursor: pointer; border-bottom: 2px solid transparent; color: var(--text3); white-space: nowrap; transition: all 0.15s; letter-spacing: -0.01em; }
+.tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab:hover:not(.active) { color: var(--text); background: var(--surface2); }
+
+.main { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+.view { display: none; }
 .view.active { display: block; }
-.calendar-month { margin-bottom: 1.5rem; }
-.month-label { font-family: "Playfair Display", serif; font-size: 1rem; font-weight: 600; margin-bottom: 0.75rem; color: var(--muted); }
-.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
-.cal-dow { text-align: center; font-size: 0.65rem; font-weight: 500; color: var(--muted); padding: 0.3rem 0; text-transform: uppercase; }
-.cal-day { min-height: 64px; background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 0.3rem; cursor: pointer; transition: border-color 0.1s; overflow: hidden; }
-.cal-day:hover { border-color: var(--accent); }
-.cal-day.other-month { background: transparent; border-color: transparent; cursor: default; }
-.cal-day.other-month:hover { border-color: transparent; }
-.cal-day.cph { background: var(--cph-light); border-color: #B8D4E8; }
-.cal-day.bud { background: var(--bud-light); border-color: #E8CBBF; }
-.cal-day.vie { background: var(--vie-light); border-color: #BFDDD0; }
-.cal-day.prg { background: var(--prg-light); border-color: #D9BFD9; }
-.day-num { font-size: 0.7rem; font-weight: 500; color: var(--muted); margin-bottom: 0.15rem; }
-.city-label { font-size: 0.55rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.15rem; }
-.day-event { font-size: 0.6rem; padding: 1px 4px; border-radius: 2px; margin-bottom: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
-.city-section { margin-bottom: 2rem; }
-.city-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 2px solid; }
-.city-header h2 { font-family: "Playfair Display", serif; font-size: 1.1rem; font-weight: 600; }
-.city-dates { font-size: 0.75rem; color: var(--muted); }
-.city-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-.event-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 1rem; margin-bottom: 0.5rem; }
-.event-card:hover .event-actions { opacity: 1; }
-.event-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem; }
-.event-title { font-weight: 500; font-size: 0.88rem; flex: 1; }
-.event-meta { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-top: 0.3rem; }
-.event-tag { font-size: 0.65rem; padding: 0.15rem 0.5rem; border-radius: 3px; font-weight: 500; }
-.tag-flight { background: #E8F0FA; color: #2D5F8A; }
-.tag-train { background: #F0F0F0; color: #444; }
-.tag-hotel { background: #FFF3E0; color: #8A5A00; }
-.tag-food { background: #FFF0F0; color: #8A2D2D; }
-.tag-activity { background: #F0F8F0; color: #2D6B2D; }
-.tag-note { background: #F8F0FF; color: #6B2D8A; }
-.tag-tentative { background: #FFF8E8; color: #8A6A00; border: 1px dashed #C4973A; }
-.event-date { font-size: 0.72rem; color: var(--muted); }
-.event-notes { font-size: 0.78rem; color: var(--muted); margin-top: 0.35rem; line-height: 1.5; }
-.event-link { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.72rem; color: var(--cph); text-decoration: none; margin-top: 0.3rem; margin-right: 0.75rem; }
-.event-link:hover { text-decoration: underline; }
-.event-actions { opacity: 0; transition: opacity 0.15s; display: flex; gap: 0.35rem; }
-.icon-btn { background: none; border: 1px solid var(--border); border-radius: 4px; width: 26px; height: 26px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: var(--muted); transition: all 0.1s; }
-.icon-btn:hover { background: var(--bg); color: var(--text); }
-.icon-btn.del:hover { background: #FFF0F0; color: var(--danger); border-color: var(--danger); }
-.add-section { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; margin-bottom: 1.5rem; }
-.add-section h3 { font-family: "Playfair Display", serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 0.75rem; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-bottom: 0.6rem; }
-.form-row.single { grid-template-columns: 1fr; }
-.form-row.triple { grid-template-columns: 1fr 1fr 1fr; }
-label { font-size: 0.72rem; font-weight: 500; color: var(--muted); display: block; margin-bottom: 0.2rem; }
-input, select, textarea { width: 100%; padding: 0.5rem 0.65rem; border: 1px solid var(--border); border-radius: 6px; font-family: "DM Sans", sans-serif; font-size: 0.8rem; color: var(--text); background: var(--bg); transition: border-color 0.15s; }
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); background: white; }
-textarea { resize: vertical; min-height: 60px; }
-.btn { padding: 0.55rem 1.1rem; border-radius: 6px; font-family: "DM Sans", sans-serif; font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: all 0.15s; border: none; }
-.btn-primary { background: var(--text); color: white; }
-.btn-primary:hover { background: #333; }
-.btn-secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
-.btn-secondary:hover { background: var(--bg); }
-.btn-row { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 0.75rem; }
-.suggest-city-select { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
-.city-btn { padding: 0.4rem 0.9rem; border-radius: 20px; border: 1px solid var(--border); background: white; font-size: 0.78rem; font-weight: 500; cursor: pointer; transition: all 0.15s; }
-.city-btn.active-cph { background: var(--cph); color: white; border-color: var(--cph); }
-.city-btn.active-bud { background: var(--bud); color: white; border-color: var(--bud); }
-.city-btn.active-vie { background: var(--vie); color: white; border-color: var(--vie); }
-.city-btn.active-prg { background: var(--prg); color: white; border-color: var(--prg); }
-.ai-loading { display: flex; gap: 0.4rem; align-items: center; padding: 1rem; color: var(--muted); font-size: 0.8rem; }
-.dot-pulse { display: flex; gap: 4px; }
-.dot-pulse span { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); animation: blink 1.2s ease-in-out infinite; }
-.dot-pulse span:nth-child(2) { animation-delay: 0.2s; }
-.dot-pulse span:nth-child(3) { animation-delay: 0.4s; }
-.ai-response { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; font-size: 0.82rem; line-height: 1.65; }
-.generate-btn { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; border-radius: 6px; border: 1px solid var(--accent); background: white; color: var(--accent); font-family: "DM Sans", sans-serif; font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: all 0.15s; }
-.generate-btn:hover { background: var(--accent); color: white; }
-.generate-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 100; align-items: center; justify-content: center; padding: 1rem; }
+
+/* CALENDAR */
+.cal-header-row { display: grid; grid-template-columns: repeat(7,1fr); gap: 1px; margin-bottom: 1px; }
+.cal-dow { text-align: center; font-size: 0.65rem; font-weight: 600; color: var(--text3); padding: 0.4rem 0; text-transform: uppercase; letter-spacing: 0.06em; }
+.cal-grid { display: grid; grid-template-columns: repeat(7,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 2rem; }
+.cal-day { min-height: 72px; background: var(--surface); padding: 0.4rem; cursor: pointer; transition: background 0.1s; }
+.cal-day:hover { background: var(--surface2); }
+.cal-day.other-month { background: var(--surface2); cursor: default; }
+.cal-day.other-month:hover { background: var(--surface2); }
+.cal-day.trip-day { background: var(--surface); }
+.cal-day.cph { background: var(--cph-bg); }
+.cal-day.bud { background: var(--bud-bg); }
+.cal-day.vie { background: var(--vie-bg); }
+.cal-day.prg { background: var(--prg-bg); }
+.day-num { font-size: 0.68rem; font-weight: 600; color: var(--text3); margin-bottom: 0.2rem; font-family: "JetBrains Mono", monospace; }
+.city-chip { font-size: 0.55rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 0.2rem; }
+.day-event-pill { font-size: 0.58rem; padding: 1px 5px; border-radius: 3px; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 500; }
+.month-title { font-size: 0.8rem; font-weight: 600; color: var(--text2); margin-bottom: 0.75rem; letter-spacing: -0.01em; font-family: "JetBrains Mono", monospace; }
+
+/* EVENTS */
+.city-block { margin-bottom: 2rem; }
+.city-block-header { display: flex; align-items: center; gap: 0.6rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); margin-bottom: 0.75rem; }
+.city-block-header h2 { font-size: 0.88rem; font-weight: 600; letter-spacing: -0.01em; }
+.city-badge { font-size: 0.65rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 4px; font-family: "JetBrains Mono", monospace; }
+.badge-cph { background: var(--cph-bg); color: var(--cph); }
+.badge-bud { background: var(--bud-bg); color: var(--bud); }
+.badge-vie { background: var(--vie-bg); color: var(--vie); }
+.badge-prg { background: var(--prg-bg); color: var(--prg); }
+.badge-transit { background: var(--transit-bg); color: var(--transit); }
+.city-dates-label { font-size: 0.7rem; color: var(--text3); font-family: "JetBrains Mono", monospace; margin-left: auto; }
+
+.event-row { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem 1rem; margin-bottom: 0.4rem; box-shadow: var(--shadow); transition: border-color 0.15s, box-shadow 0.15s; display: flex; gap: 0.75rem; align-items: flex-start; }
+.event-row:hover { border-color: var(--border2); box-shadow: var(--shadow-md); }
+.event-row:hover .event-actions { opacity: 1; }
+.event-icon { width: 32px; height: 32px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0; margin-top: 1px; }
+.icon-flight { background: var(--cph-bg); }
+.icon-train { background: var(--transit-bg); }
+.icon-hotel { background: var(--bud-bg); }
+.icon-food { background: #FFF0F6; }
+.icon-activity { background: var(--vie-bg); }
+.icon-note { background: var(--prg-bg); }
+[data-theme="dark"] .icon-food { background: #1F0D1A; }
+.event-body { flex: 1; min-width: 0; }
+.event-name { font-size: 0.83rem; font-weight: 500; color: var(--text); margin-bottom: 0.25rem; }
+.event-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.3rem; }
+.chip { font-size: 0.62rem; font-weight: 500; padding: 0.1rem 0.45rem; border-radius: 3px; }
+.chip-type { background: var(--surface2); color: var(--text3); border: 1px solid var(--border); }
+.chip-tent { background: var(--warn-bg); color: var(--warn); border: 1px dashed currentColor; }
+.chip-date { background: transparent; color: var(--text3); font-family: "JetBrains Mono", monospace; font-size: 0.62rem; }
+.event-notes-text { font-size: 0.75rem; color: var(--text2); line-height: 1.55; margin-top: 0.25rem; }
+.event-links { display: flex; gap: 0.75rem; margin-top: 0.4rem; flex-wrap: wrap; }
+.event-link-btn { font-size: 0.7rem; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 0.25rem; font-weight: 500; }
+.event-link-btn:hover { text-decoration: underline; }
+.event-actions { opacity: 0; transition: opacity 0.15s; display: flex; gap: 0.35rem; flex-shrink: 0; }
+.act-btn { background: none; border: 1px solid var(--border); border-radius: 5px; width: 28px; height: 28px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; color: var(--text3); transition: all 0.1s; }
+.act-btn:hover { background: var(--surface2); color: var(--text); border-color: var(--border2); }
+.act-btn.del:hover { background: var(--danger-bg); color: var(--danger); border-color: var(--danger); }
+
+/* FORMS */
+.form-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; margin-bottom: 1.5rem; box-shadow: var(--shadow); }
+.form-card h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem; letter-spacing: -0.01em; }
+.form-grid { display: grid; gap: 0.75rem; margin-bottom: 0.75rem; }
+.fg-2 { grid-template-columns: 1fr 1fr; }
+.fg-3 { grid-template-columns: 1fr 1fr 1fr; }
+.fg-1 { grid-template-columns: 1fr; }
+.field label { display: block; font-size: 0.68rem; font-weight: 600; color: var(--text3); margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.05em; }
+.field input, .field select, .field textarea { width: 100%; padding: 0.5rem 0.7rem; border: 1px solid var(--border); border-radius: 6px; font-family: "Inter", sans-serif; font-size: 0.8rem; color: var(--text); background: var(--surface2); transition: border-color 0.15s, box-shadow 0.15s; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+.field textarea { resize: vertical; min-height: 70px; }
+.field select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 0.6rem center; padding-right: 2rem; }
+.check-row { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--text2); }
+.check-row input[type=checkbox] { width: 14px; height: 14px; accent-color: var(--accent); }
+.btn-row { display: flex; gap: 0.5rem; justify-content: flex-end; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--border); }
+.btn { padding: 0.5rem 1rem; border-radius: 6px; font-family: "Inter", sans-serif; font-size: 0.78rem; font-weight: 500; cursor: pointer; transition: all 0.15s; border: none; letter-spacing: -0.01em; }
+.btn-primary { background: var(--accent); color: white; box-shadow: 0 1px 2px rgba(99,91,255,0.3); }
+.btn-primary:hover { filter: brightness(1.1); }
+.btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text2); }
+.btn-ghost:hover { background: var(--surface2); color: var(--text); }
+
+/* SUGGESTIONS */
+.city-selector { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.city-sel-btn { padding: 0.4rem 0.85rem; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); font-size: 0.75rem; font-weight: 500; cursor: pointer; transition: all 0.15s; color: var(--text2); font-family: "Inter", sans-serif; }
+.city-sel-btn:hover { border-color: var(--border2); color: var(--text); }
+.city-sel-btn.sel-cph { background: var(--cph-bg); color: var(--cph); border-color: var(--cph); }
+.city-sel-btn.sel-bud { background: var(--bud-bg); color: var(--bud); border-color: var(--bud); }
+.city-sel-btn.sel-vie { background: var(--vie-bg); color: var(--vie); border-color: var(--vie); }
+.city-sel-btn.sel-prg { background: var(--prg-bg); color: var(--prg); border-color: var(--prg); }
+.gen-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent-light); color: var(--accent); font-family: "Inter", sans-serif; font-size: 0.78rem; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+.gen-btn:hover:not(:disabled) { background: var(--accent); color: white; }
+.gen-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.ai-loading { display: flex; gap: 0.5rem; align-items: center; padding: 1.25rem; color: var(--text3); font-size: 0.78rem; }
+.dots { display: flex; gap: 4px; }
+.dots span { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); animation: blink 1.2s ease-in-out infinite; }
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+.ai-result { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; font-size: 0.8rem; line-height: 1.7; color: var(--text2); box-shadow: var(--shadow); }
+.ai-result strong { color: var(--text); font-weight: 600; }
+
+/* MODAL */
+.modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; padding: 1rem; backdrop-filter: blur(2px); }
 .modal-bg.open { display: flex; }
-.modal { background: var(--card); border-radius: 12px; padding: 1.25rem; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; }
-.modal h3 { font-family: "Playfair Display", serif; font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
-.modal-close { float: right; background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--muted); }
-.empty-state { text-align: center; padding: 2rem; color: var(--muted); font-size: 0.82rem; }
-.toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--text); color: white; padding: 0.6rem 1rem; border-radius: 8px; font-size: 0.8rem; opacity: 0; transition: opacity 0.3s; z-index: 200; pointer-events: none; }
+.modal { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+.modal-header h3 { font-size: 0.9rem; font-weight: 600; }
+.modal-close { background: none; border: 1px solid var(--border); border-radius: 5px; width: 28px; height: 28px; cursor: pointer; color: var(--text3); font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all 0.1s; }
+.modal-close:hover { background: var(--surface2); color: var(--text); }
+
+.empty { text-align: center; padding: 2.5rem; color: var(--text3); font-size: 0.8rem; border: 1px dashed var(--border); border-radius: 8px; }
+.toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--text); color: var(--bg); padding: 0.6rem 1rem; border-radius: 7px; font-size: 0.78rem; font-weight: 500; opacity: 0; transition: opacity 0.25s; z-index: 200; pointer-events: none; box-shadow: var(--shadow-md); }
 .toast.show { opacity: 1; }
-@media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } .form-row.triple { grid-template-columns: 1fr 1fr; } .cal-day { min-height: 50px; } }
+.section-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text3); margin-bottom: 1rem; }
+
+@media (max-width: 520px) { .fg-2, .fg-3 { grid-template-columns: 1fr; } .main { padding: 1rem; } .cal-day { min-height: 52px; } }
 </style>
 </head>
 <body>
 
 <div class="header">
-  <h1>Schechter Europe Trip</h1>
-  <p>July 31 &ndash; August 15, 2026 &nbsp;&middot;&nbsp; 4 travelers (3 fly home)</p>
-  <div class="route-pills">
-    <span class="route-pill pill-cph">&#127465;&#127472; Copenhagen</span>
-    <span class="route-arrow">&rarr;</span>
-    <span class="route-pill pill-bud">&#127469;&#127482; Budapest</span>
-    <span class="route-arrow">&rarr;</span>
-    <span class="route-pill pill-vie">&#127462;&#127481; Vienna</span>
-    <span class="route-arrow">&rarr;</span>
-    <span class="route-pill pill-prg">&#127464;&#127487; Prague</span>
-    <span class="route-arrow">&rarr;</span>
-    <span class="route-pill pill-cph">&#127465;&#127472; Copenhagen</span>
+  <div class="header-inner">
+    <div class="header-left">
+      <h1>Schechter Europe Trip</h1>
+      <p>Jul 31 &ndash; Aug 15, 2026 &nbsp;&middot;&nbsp; 4 travelers &nbsp;&middot;&nbsp; 3 fly home from CPH</p>
+    </div>
+    <div class="header-right">
+      <button class="theme-btn" onclick="toggleTheme()" id="theme-btn">&#9788; Light mode</button>
+    </div>
   </div>
-  <div class="deadline-badge">&#9888; Dad must be back in Chicago by Sun 8/16 &mdash; first day of school 8/17</div>
+  <div class="route-bar">
+    <div class="route-bar-inner">
+      <span class="route-pill pill-cph">CPH</span>
+      <span class="route-arrow">&#8594;</span>
+      <span class="route-pill pill-bud">BUD</span>
+      <span class="route-arrow">&#8594;</span>
+      <span class="route-pill pill-vie">VIE</span>
+      <span class="route-arrow">&#8594;</span>
+      <span class="route-pill pill-prg">PRG</span>
+      <span class="route-arrow">&#8594;</span>
+      <span class="route-pill pill-cph">CPH</span>
+    </div>
+  </div>
+  <div class="deadline-bar">
+    <div class="deadline-bar-inner">
+      <div class="deadline-dot"></div>
+      Hard deadline: Dad back in Chicago by Sun Aug 16 &mdash; first day of school Aug 17
+    </div>
+  </div>
 </div>
 
 <div class="sync-bar">
-  <div class="sync-dot" id="sync-dot"></div>
-  <span id="sync-label">Connecting...</span>
-  <button onclick="loadEvents()" style="margin-left:auto;background:none;border:1px solid var(--border);border-radius:4px;padding:0.2rem 0.6rem;font-size:0.7rem;cursor:pointer;">&#8635; Refresh</button>
-</div>
-
-<div class="tabs">
-  <div class="tab active" onclick="switchTab('calendar')">&#128197; Calendar</div>
-  <div class="tab" onclick="switchTab('events')">&#128203; Events</div>
-  <div class="tab" onclick="switchTab('add')">&#10133; Add Event</div>
-  <div class="tab" onclick="switchTab('suggestions')">&#10024; Suggestions</div>
-</div>
-
-<div id="tab-calendar" class="view active"><div id="calendar-container"></div></div>
-<div id="tab-events" class="view"><div id="events-container"></div></div>
-
-<div id="tab-add" class="view">
-  <div class="add-section">
-    <h3>Add new event</h3>
-    <div class="form-row">
-      <div><label>Event title *</label><input type="text" id="f-title" placeholder="e.g. Dinner at Noma" /></div>
-      <div><label>Type</label>
-        <select id="f-type">
-          <option value="activity">Activity / Sightseeing</option>
-          <option value="food">Food &amp; Drink</option>
-          <option value="flight">Flight</option>
-          <option value="train">Train</option>
-          <option value="hotel">Hotel / Accommodation</option>
-          <option value="note">Note / Reminder</option>
-        </select>
-      </div>
-    </div>
-    <div class="form-row triple">
-      <div><label>City</label>
-        <select id="f-city">
-          <option value="cph">Copenhagen</option>
-          <option value="bud">Budapest</option>
-          <option value="vie">Vienna</option>
-          <option value="prg">Prague</option>
-          <option value="transit">Transit / Travel</option>
-        </select>
-      </div>
-      <div><label>Date</label><input type="date" id="f-date" /></div>
-      <div><label>Time (optional)</label><input type="time" id="f-time" /></div>
-    </div>
-    <div class="form-row single"><label>Notes / Details</label><textarea id="f-notes" placeholder="Confirmation #, address, what to bring..."></textarea></div>
-    <div class="form-row">
-      <div><label>Link (booking, tickets, menu...)</label><input type="url" id="f-link" placeholder="https://" /></div>
-      <div><label>Map / Directions link</label><input type="url" id="f-map" placeholder="https://maps.google.com/..." /></div>
-    </div>
-    <div class="form-row single"><label><input type="checkbox" id="f-tentative" style="width:auto;margin-right:0.4rem;" /> Mark as tentative</label></div>
-    <div class="btn-row"><button class="btn btn-primary" onclick="addNewEvent()">Save event</button></div>
+  <div class="sync-bar-inner">
+    <div class="sync-dot" id="sync-dot"></div>
+    <span id="sync-label">Connecting...</span>
+    <button class="refresh-btn" onclick="loadEvents()">&#8635; Refresh</button>
   </div>
 </div>
 
-<div id="tab-suggestions" class="view">
-  <p style="font-size:0.82rem;color:var(--muted);margin-bottom:0.75rem;">Select a city for food, sights, and activity picks.</p>
-  <div class="suggest-city-select">
-    <button class="city-btn" id="sbtn-cph" onclick="selectSuggestCity('cph')">&#127465;&#127472; Copenhagen</button>
-    <button class="city-btn" id="sbtn-bud" onclick="selectSuggestCity('bud')">&#127469;&#127482; Budapest</button>
-    <button class="city-btn" id="sbtn-vie" onclick="selectSuggestCity('vie')">&#127462;&#127481; Vienna</button>
-    <button class="city-btn" id="sbtn-prg" onclick="selectSuggestCity('prg')">&#127464;&#127487; Prague</button>
+<div class="nav">
+  <div class="nav-inner">
+    <div class="tab active" onclick="switchTab('calendar')">Calendar</div>
+    <div class="tab" onclick="switchTab('events')">Events</div>
+    <div class="tab" onclick="switchTab('add')">Add Event</div>
+    <div class="tab" onclick="switchTab('suggestions')">Suggestions</div>
   </div>
-  <button class="generate-btn" id="suggest-gen-btn" onclick="generateSuggestions()" disabled>&#10024; Generate suggestions</button>
-  <div id="suggest-output" style="margin-top:1rem;"></div>
+</div>
+
+<div class="main">
+
+  <div id="tab-calendar" class="view active">
+    <div id="calendar-container"></div>
+  </div>
+
+  <div id="tab-events" class="view">
+    <div id="events-container"></div>
+  </div>
+
+  <div id="tab-add" class="view">
+    <div class="form-card">
+      <h3>Add new event</h3>
+      <div class="form-grid fg-2">
+        <div class="field"><label>Title *</label><input type="text" id="f-title" placeholder="e.g. Dinner at Noma" /></div>
+        <div class="field"><label>Type</label><select id="f-type"><option value="activity">Activity / Sightseeing</option><option value="food">Food &amp; Drink</option><option value="flight">Flight</option><option value="train">Train</option><option value="hotel">Hotel / Accommodation</option><option value="note">Note / Reminder</option></select></div>
+      </div>
+      <div class="form-grid fg-3">
+        <div class="field"><label>City</label><select id="f-city"><option value="cph">Copenhagen</option><option value="bud">Budapest</option><option value="vie">Vienna</option><option value="prg">Prague</option><option value="transit">Transit / Travel</option></select></div>
+        <div class="field"><label>Date</label><input type="date" id="f-date" /></div>
+        <div class="field"><label>Time (optional)</label><input type="time" id="f-time" /></div>
+      </div>
+      <div class="form-grid fg-1">
+        <div class="field"><label>Notes / Details</label><textarea id="f-notes" placeholder="Confirmation #, address, what to bring..."></textarea></div>
+      </div>
+      <div class="form-grid fg-2">
+        <div class="field"><label>Booking / Tickets link</label><input type="url" id="f-link" placeholder="https://" /></div>
+        <div class="field"><label>Map / Directions link</label><input type="url" id="f-map" placeholder="https://maps.google.com/..." /></div>
+      </div>
+      <div class="check-row"><input type="checkbox" id="f-tentative" /><span>Mark as tentative</span></div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="addNewEvent()">Save event</button></div>
+    </div>
+  </div>
+
+  <div id="tab-suggestions" class="view">
+    <div class="section-label">Travel suggestions by city</div>
+    <div class="city-selector">
+      <button class="city-sel-btn" id="sbtn-cph" onclick="selectSuggestCity('cph')">&#127465;&#127472; Copenhagen</button>
+      <button class="city-sel-btn" id="sbtn-bud" onclick="selectSuggestCity('bud')">&#127469;&#127482; Budapest</button>
+      <button class="city-sel-btn" id="sbtn-vie" onclick="selectSuggestCity('vie')">&#127462;&#127481; Vienna</button>
+      <button class="city-sel-btn" id="sbtn-prg" onclick="selectSuggestCity('prg')">&#127464;&#127487; Prague</button>
+    </div>
+    <button class="gen-btn" id="suggest-gen-btn" onclick="generateSuggestions()" disabled>&#10024; Generate suggestions</button>
+    <div id="suggest-output" style="margin-top:1rem;"></div>
+  </div>
+
 </div>
 
 <div class="modal-bg" id="edit-modal">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal()">&times;</button>
-    <h3>Edit event</h3>
-    <div class="form-row">
-      <div><label>Title</label><input type="text" id="e-title" /></div>
-      <div><label>Type</label>
-        <select id="e-type">
-          <option value="activity">Activity / Sightseeing</option>
-          <option value="food">Food &amp; Drink</option>
-          <option value="flight">Flight</option>
-          <option value="train">Train</option>
-          <option value="hotel">Hotel / Accommodation</option>
-          <option value="note">Note / Reminder</option>
-        </select>
-      </div>
+    <div class="modal-header">
+      <h3>Edit event</h3>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
     </div>
-    <div class="form-row triple">
-      <div><label>City</label>
-        <select id="e-city">
-          <option value="cph">Copenhagen</option>
-          <option value="bud">Budapest</option>
-          <option value="vie">Vienna</option>
-          <option value="prg">Prague</option>
-          <option value="transit">Transit</option>
-        </select>
-      </div>
-      <div><label>Date</label><input type="date" id="e-date" /></div>
-      <div><label>Time</label><input type="time" id="e-time" /></div>
+    <div class="form-grid fg-2">
+      <div class="field"><label>Title</label><input type="text" id="e-title" /></div>
+      <div class="field"><label>Type</label><select id="e-type"><option value="activity">Activity / Sightseeing</option><option value="food">Food &amp; Drink</option><option value="flight">Flight</option><option value="train">Train</option><option value="hotel">Hotel / Accommodation</option><option value="note">Note / Reminder</option></select></div>
     </div>
-    <div class="form-row single"><label>Notes</label><textarea id="e-notes"></textarea></div>
-    <div class="form-row">
-      <div><label>Link</label><input type="url" id="e-link" /></div>
-      <div><label>Map link</label><input type="url" id="e-map" /></div>
+    <div class="form-grid fg-3">
+      <div class="field"><label>City</label><select id="e-city"><option value="cph">Copenhagen</option><option value="bud">Budapest</option><option value="vie">Vienna</option><option value="prg">Prague</option><option value="transit">Transit</option></select></div>
+      <div class="field"><label>Date</label><input type="date" id="e-date" /></div>
+      <div class="field"><label>Time</label><input type="time" id="e-time" /></div>
     </div>
-    <div class="form-row single"><label><input type="checkbox" id="e-tentative" style="width:auto;margin-right:0.4rem;" /> Tentative</label></div>
+    <div class="form-grid fg-1">
+      <div class="field"><label>Notes</label><textarea id="e-notes"></textarea></div>
+    </div>
+    <div class="form-grid fg-2">
+      <div class="field"><label>Booking link</label><input type="url" id="e-link" /></div>
+      <div class="field"><label>Map link</label><input type="url" id="e-map" /></div>
+    </div>
+    <div class="check-row"><input type="checkbox" id="e-tentative" /><span>Tentative</span></div>
     <div class="btn-row">
-      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
       <button class="btn btn-primary" onclick="saveEdit()">Save changes</button>
     </div>
   </div>
@@ -258,19 +358,20 @@ var editingId = null;
 var suggestCity = null;
 
 var CITY_META = {
-  cph: { name: 'Copenhagen', color: '#2D5F8A', light: '#E8F2FA', emoji: 'DK', dates: 'Aug 1-4' },
-  bud: { name: 'Budapest',   color: '#8A4A2D', light: '#FAF0EB', emoji: 'HU', dates: 'Aug 5-8' },
-  vie: { name: 'Vienna',     color: '#2D6B4A', light: '#EBF5F0', emoji: 'AT', dates: 'Aug 8-11' },
-  prg: { name: 'Prague',     color: '#6B2D6B', light: '#F5EBF5', emoji: 'CZ', dates: 'Aug 11-14' },
-  transit: { name: 'Transit', color: '#6B6B6B', light: '#F5F5F5', emoji: '', dates: '' }
+  cph: { name:'Copenhagen', color:'var(--cph)', bg:'var(--cph-bg)', badge:'badge-cph', dates:'Aug 1-4' },
+  bud: { name:'Budapest',   color:'var(--bud)', bg:'var(--bud-bg)', badge:'badge-bud', dates:'Aug 5-8' },
+  vie: { name:'Vienna',     color:'var(--vie)', bg:'var(--vie-bg)', badge:'badge-vie', dates:'Aug 8-11' },
+  prg: { name:'Prague',     color:'var(--prg)', bg:'var(--prg-bg)', badge:'badge-prg', dates:'Aug 11-14' },
+  transit: { name:'Transit', color:'var(--transit)', bg:'var(--transit-bg)', badge:'badge-transit', dates:'' }
 };
-
-var TAG_LABELS = { flight: 'Flight', train: 'Train', hotel: 'Hotel', food: 'Food', activity: 'Activity', note: 'Note' };
+var TYPE_ICONS = { flight:'&#9992;', train:'&#128646;', hotel:'&#127963;', food:'&#127869;', activity:'&#128506;', note:'&#128221;' };
+var TYPE_ICON_CLASS = { flight:'icon-flight', train:'icon-train', hotel:'icon-hotel', food:'icon-food', activity:'icon-activity', note:'icon-note' };
+var TYPE_LABELS = { flight:'Flight', train:'Train', hotel:'Hotel', food:'Food & Drink', activity:'Activity', note:'Note' };
 
 var DEFAULT_EVENTS = [
-  { id:'d1', title:'Depart Chicago O\'Hare (ORD)', type:'flight', city:'transit', date:'2026-07-31', time:'', notes:'Flight to Copenhagen. Check in online 24hrs before.', link:'', map:'', tentative:true },
+  { id:'d1', title:"Depart Chicago O'Hare (ORD)", type:'flight', city:'transit', date:'2026-07-31', time:'', notes:'Flight to Copenhagen. Check in online 24hrs before.', link:'', map:'', tentative:true },
   { id:'d2', title:'Land Copenhagen (CPH)', type:'flight', city:'cph', date:'2026-08-01', time:'', notes:'Arrive Copenhagen. Allow time for customs and getting to hotel.', link:'', map:'', tentative:true },
-  { id:'d3', title:'Fly CPH to Budapest', type:'flight', city:'transit', date:'2026-08-04', time:'18:00', notes:'Evening flight tentative. Check SAS, Ryanair, Wizz Air for options.', link:'', map:'', tentative:true },
+  { id:'d3', title:'Fly CPH to Budapest', type:'flight', city:'transit', date:'2026-08-04', time:'18:00', notes:'Evening flight tentative. Check SAS, Ryanair, Wizz Air.', link:'', map:'', tentative:true },
   { id:'d4', title:'Land Budapest', type:'flight', city:'bud', date:'2026-08-05', time:'', notes:'', link:'', map:'', tentative:true },
   { id:'d5', title:'Early train Budapest to Vienna', type:'train', city:'transit', date:'2026-08-08', time:'07:00', notes:'Approx 2.5 hrs. Book on Raileurope.com or OBB.', link:'https://www.raileurope.com', map:'', tentative:true },
   { id:'d6', title:'Early train Vienna to Prague', type:'train', city:'transit', date:'2026-08-11', time:'07:00', notes:'Approx 4 hrs via Railjet or Regiojet. Book in advance.', link:'https://www.raileurope.com', map:'', tentative:true },
@@ -278,6 +379,13 @@ var DEFAULT_EVENTS = [
   { id:'d8', title:'Fly Copenhagen to Chicago (Dad + family)', type:'flight', city:'transit', date:'2026-08-14', time:'', notes:'Must land Chicago by 8/16. Brother stays in Copenhagen.', link:'', map:'', tentative:true },
   { id:'d9', title:'HARD DEADLINE: Dad back in Chicago', type:'note', city:'transit', date:'2026-08-16', time:'', notes:'First day of school is Monday 8/17. Non-negotiable.', link:'', map:'', tentative:false }
 ];
+
+function toggleTheme() {
+  var html = document.documentElement;
+  var isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('theme-btn').innerHTML = isDark ? '&#9788; Light mode' : '&#9790; Dark mode';
+}
 
 function setSyncStatus(state, msg) {
   document.getElementById('sync-dot').className = 'sync-dot ' + state;
@@ -292,7 +400,7 @@ function showToast(msg) {
 }
 
 function loadEvents() {
-  setSyncStatus('loading', 'Loading events...');
+  setSyncStatus('loading', 'Loading...');
   fetch(API)
     .then(function(r) { return r.json(); })
     .then(function(data) {
@@ -302,41 +410,26 @@ function loadEvents() {
       } else {
         allEvents = data;
       }
-      setSyncStatus('ok', 'Synced - ' + new Date().toLocaleTimeString());
+      setSyncStatus('ok', 'Synced ' + new Date().toLocaleTimeString());
       renderCalendar();
       renderEvents();
     })
-    .catch(function() {
-      setSyncStatus('err', 'Could not connect to server');
-    });
+    .catch(function() { setSyncStatus('err', 'Could not connect'); });
 }
 
 function pushEvents() {
   setSyncStatus('loading', 'Saving...');
-  fetch(API, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(allEvents)
-  })
-  .then(function(r) {
-    if (!r.ok) throw new Error();
-    setSyncStatus('ok', 'Saved - ' + new Date().toLocaleTimeString());
-  })
-  .catch(function() {
-    setSyncStatus('err', 'Save failed');
-  });
+  fetch(API, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(allEvents) })
+    .then(function(r) { if (!r.ok) throw new Error(); setSyncStatus('ok', 'Saved ' + new Date().toLocaleTimeString()); })
+    .catch(function() { setSyncStatus('err', 'Save failed'); });
 }
 
 function switchTab(name) {
   var names = ['calendar','events','add','suggestions'];
   var tabs = document.querySelectorAll('.tab');
-  for (var i = 0; i < tabs.length; i++) {
-    tabs[i].classList.toggle('active', names[i] === name);
-  }
+  for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('active', names[i] === name);
   var views = document.querySelectorAll('.view');
-  for (var j = 0; j < views.length; j++) {
-    views[j].classList.remove('active');
-  }
+  for (var j = 0; j < views.length; j++) views[j].classList.remove('active');
   document.getElementById('tab-' + name).classList.add('active');
   if (name === 'calendar') renderCalendar();
   if (name === 'events') renderEvents();
@@ -351,43 +444,52 @@ function cityForDate(dateStr) {
   return '';
 }
 
+var CAL_CITY_COLORS = {
+  cph: { text:'#1A56DB' },
+  bud: { text:'#9F580A' },
+  vie: { text:'#057A55' },
+  prg: { text:'#7E3AF2' }
+};
+var CAL_TAG_BG = { flight:'#EBF5FF', train:'#F3F4F6', hotel:'#FEF6EE', food:'#FFF0F6', activity:'#ECFDF5', note:'#F5F3FF' };
+
 function renderCalendar() {
   var container = document.getElementById('calendar-container');
-  var months = [
-    { year:2026, month:6, label:'July 2026' },
-    { year:2026, month:7, label:'August 2026' }
-  ];
+  var months = [{ year:2026, month:6, label:'July 2026' }, { year:2026, month:7, label:'August 2026' }];
   var dows = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-  var tagBg = { flight:'#E8F0FA', train:'#F0F0F0', hotel:'#FFF3E0', food:'#FFF0F0', activity:'#F0F8F0', note:'#F8F0FF' };
   var html = '';
   for (var mi = 0; mi < months.length; mi++) {
     var yr = months[mi].year, mo = months[mi].month, lbl = months[mi].label;
-    html += '<div class="calendar-month"><div class="month-label">' + lbl + '</div><div class="cal-grid">';
+    html += '<div class="month-title">' + lbl + '</div>';
+    html += '<div class="cal-header-row">';
     for (var di = 0; di < 7; di++) html += '<div class="cal-dow">' + dows[di] + '</div>';
+    html += '</div><div class="cal-grid">';
     var firstDay = new Date(yr, mo, 1).getDay();
     var daysInMonth = new Date(yr, mo+1, 0).getDate();
     for (var bi = 0; bi < firstDay; bi++) html += '<div class="cal-day other-month"></div>';
     for (var day = 1; day <= daysInMonth; day++) {
-      var dateStr = yr + '-' + String(mo+1).padStart(2,'0') + '-' + String(day).padStart(2,'0');
-      var city = cityForDate(dateStr);
+      var ds = yr + '-' + String(mo+1).padStart(2,'0') + '-' + String(day).padStart(2,'0');
+      var city = cityForDate(ds);
+      var cc = city ? CAL_CITY_COLORS[city] : null;
       var meta = city ? CITY_META[city] : null;
-      var dayEvs = allEvents.filter(function(e) { return e.date === dateStr; });
-      html += '<div class="cal-day' + (city ? ' '+city : '') + '" onclick="switchTab(\'events\')">';
+      var dayEvs = allEvents.filter(function(e) { return e.date === ds; });
+      html += '<div class="cal-day' + (city ? ' '+city : '') + '" data-action="goto-events">';
       html += '<div class="day-num">' + day + '</div>';
-      if (meta) html += '<div class="city-label" style="color:' + meta.color + '">' + meta.name.slice(0,3).toUpperCase() + '</div>';
-      var shown = dayEvs.slice(0, 2);
-      for (var ei = 0; ei < shown.length; ei++) {
-        var ev = shown[ei];
-        html += '<div class="day-event" style="background:' + (tagBg[ev.type]||'#F5F5F5') + ';color:#333;">' + (ev.tentative?'~':'') + ev.title + '</div>';
+      if (cc) html += '<div class="city-chip" style="color:' + cc.text + '">' + meta.name.slice(0,3).toUpperCase() + '</div>';
+      for (var ei = 0; ei < Math.min(dayEvs.length, 2); ei++) {
+        var ev = dayEvs[ei];
+        html += '<div class="day-event-pill" style="background:' + (CAL_TAG_BG[ev.type]||'#F3F4F6') + ';color:#374151;">' + (ev.tentative ? '~' : '') + ev.title + '</div>';
       }
-      if (dayEvs.length > 2) html += '<div style="font-size:0.58rem;color:var(--muted);">+' + (dayEvs.length-2) + ' more</div>';
+      if (dayEvs.length > 2) html += '<div style="font-size:0.58rem;color:#6B7280;">+' + (dayEvs.length-2) + ' more</div>';
       html += '</div>';
     }
     var rem = (firstDay + daysInMonth) % 7;
     for (var ti = 0; ti < (rem ? 7-rem : 0); ti++) html += '<div class="cal-day other-month"></div>';
-    html += '</div></div>';
+    html += '</div>';
   }
   container.innerHTML = html;
+  container.addEventListener('click', function(e) {
+    if (e.target.closest('[data-action="goto-events"]')) switchTab('events');
+  });
 }
 
 function renderEvents() {
@@ -400,50 +502,59 @@ function renderEvents() {
     cityEvs.sort(function(a,b) { return (a.date+(a.time||'')).localeCompare(b.date+(b.time||'')); });
     if (ck === 'transit' && cityEvs.length === 0) continue;
     var meta = CITY_META[ck];
-    html += '<div class="city-section">';
-    html += '<div class="city-header" style="border-color:' + meta.color + '">';
-    html += '<div class="city-dot" style="background:' + meta.color + '"></div>';
+    html += '<div class="city-block">';
+    html += '<div class="city-block-header">';
+    html += '<span class="city-badge ' + meta.badge + '">' + meta.name.toUpperCase() + '</span>';
     html += '<h2>' + meta.name + '</h2>';
-    if (meta.dates) html += '<span class="city-dates">' + meta.dates + '</span>';
+    if (meta.dates) html += '<span class="city-dates-label">' + meta.dates + '</span>';
     html += '</div>';
     if (cityEvs.length === 0) {
-      html += '<div class="empty-state">No events yet</div>';
+      html += '<div class="empty">No events yet</div>';
     } else {
       for (var ei = 0; ei < cityEvs.length; ei++) {
         var ev = cityEvs[ei];
         var dateDisp = ev.date ? new Date(ev.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}) : '';
-        html += '<div class="event-card">';
-        html += '<div class="event-top">';
-        html += '<div style="flex:1">';
-        html += '<div class="event-title">' + ev.title + '</div>';
-        html += '<div class="event-meta">';
-        html += '<span class="event-tag tag-' + ev.type + '">' + (TAG_LABELS[ev.type]||ev.type) + '</span>';
-        if (ev.tentative) html += '<span class="event-tag tag-tentative">tentative</span>';
-        if (dateDisp) html += '<span class="event-date">' + dateDisp + (ev.time ? ' &middot; ' + ev.time : '') + '</span>';
+        html += '<div class="event-row">';
+        html += '<div class="event-icon ' + (TYPE_ICON_CLASS[ev.type]||'icon-note') + '">' + (TYPE_ICONS[ev.type]||'&#128221;') + '</div>';
+        html += '<div class="event-body">';
+        html += '<div class="event-name">' + ev.title + '</div>';
+        html += '<div class="event-chips">';
+        html += '<span class="chip chip-type">' + (TYPE_LABELS[ev.type]||ev.type) + '</span>';
+        if (ev.tentative) html += '<span class="chip chip-tent">tentative</span>';
+        if (dateDisp) html += '<span class="chip chip-date">' + dateDisp + (ev.time ? ' ' + ev.time : '') + '</span>';
         html += '</div>';
-        if (ev.notes) html += '<div class="event-notes">' + ev.notes + '</div>';
-        html += '<div>';
-        if (ev.link) html += '<a class="event-link" href="' + ev.link + '" target="_blank">&#128279; Booking</a>';
-        if (ev.map) html += '<a class="event-link" href="' + ev.map + '" target="_blank" style="color:var(--vie)">&#128205; Directions</a>';
-        html += '</div>';
+        if (ev.notes) html += '<div class="event-notes-text">' + ev.notes + '</div>';
+        if (ev.link || ev.map) {
+          html += '<div class="event-links">';
+          if (ev.link) html += '<a class="event-link-btn" href="' + ev.link + '" target="_blank">&#128279; Booking</a>';
+          if (ev.map) html += '<a class="event-link-btn" href="' + ev.map + '" target="_blank">&#128205; Directions</a>';
+          html += '</div>';
+        }
         html += '</div>';
         html += '<div class="event-actions">';
-        html += '<button class="icon-btn" onclick="openEdit(\'' + ev.id + '\')">&#9998;</button>';
-        html += '<button class="icon-btn del" onclick="removeEvent(\'' + ev.id + '\')">&#128465;</button>';
+        html += '<button class="act-btn" data-action="edit" data-id="' + ev.id + '">&#9998;</button>';
+        html += '<button class="act-btn del" data-action="delete" data-id="' + ev.id + '">&#128465;</button>';
         html += '</div>';
-        html += '</div></div>';
+        html += '</div>';
       }
     }
     html += '</div>';
   }
-  if (!html) html = '<div class="empty-state">No events yet. Go to Add Event to get started.</div>';
+  if (!html) html = '<div class="empty">No events yet. Go to Add Event to get started.</div>';
   container.innerHTML = html;
+  container.addEventListener('click', function(e) {
+    var btn = e.target.closest('[data-action]');
+    if (!btn) return;
+    var id = btn.getAttribute('data-id');
+    if (btn.getAttribute('data-action') === 'edit') openEdit(id);
+    if (btn.getAttribute('data-action') === 'delete') removeEvent(id);
+  });
 }
 
 function addNewEvent() {
   var title = document.getElementById('f-title').value.trim();
-  if (!title) { alert('Please enter an event title.'); return; }
-  var newEv = {
+  if (!title) { alert('Please enter a title.'); return; }
+  allEvents.push({
     id: 'e' + Date.now(),
     title: title,
     type: document.getElementById('f-type').value,
@@ -454,12 +565,9 @@ function addNewEvent() {
     link: document.getElementById('f-link').value.trim(),
     map: document.getElementById('f-map').value.trim(),
     tentative: document.getElementById('f-tentative').checked
-  };
-  allEvents.push(newEv);
-  pushEvents();
-  ['f-title','f-date','f-time','f-notes','f-link','f-map'].forEach(function(id) {
-    document.getElementById(id).value = '';
   });
+  pushEvents();
+  ['f-title','f-date','f-time','f-notes','f-link','f-map'].forEach(function(id) { document.getElementById(id).value = ''; });
   document.getElementById('f-tentative').checked = false;
   showToast('Event saved!');
   switchTab('events');
@@ -467,14 +575,10 @@ function addNewEvent() {
 
 function openEdit(id) {
   var ev = null;
-  for (var i = 0; i < allEvents.length; i++) {
-    if (allEvents[i].id === id) { ev = allEvents[i]; break; }
-  }
+  for (var i = 0; i < allEvents.length; i++) { if (allEvents[i].id === id) { ev = allEvents[i]; break; } }
   if (!ev) return;
   editingId = id;
-  ['title','type','city','date','time','notes','link','map'].forEach(function(f) {
-    document.getElementById('e-'+f).value = ev[f] || '';
-  });
+  ['title','type','city','date','time','notes','link','map'].forEach(function(f) { document.getElementById('e-'+f).value = ev[f] || ''; });
   document.getElementById('e-tentative').checked = ev.tentative || false;
   document.getElementById('edit-modal').classList.add('open');
 }
@@ -487,18 +591,14 @@ function closeModal() {
 function saveEdit() {
   if (!editingId) return;
   var idx = -1;
-  for (var i = 0; i < allEvents.length; i++) {
-    if (allEvents[i].id === editingId) { idx = i; break; }
-  }
+  for (var i = 0; i < allEvents.length; i++) { if (allEvents[i].id === editingId) { idx = i; break; } }
   if (idx === -1) return;
-  ['title','type','city','date','time','notes','link','map'].forEach(function(f) {
-    allEvents[idx][f] = document.getElementById('e-'+f).value.trim();
-  });
+  ['title','type','city','date','time','notes','link','map'].forEach(function(f) { allEvents[idx][f] = document.getElementById('e-'+f).value.trim(); });
   allEvents[idx].tentative = document.getElementById('e-tentative').checked;
   pushEvents();
   closeModal();
   renderEvents();
-  showToast('Event updated!');
+  showToast('Updated!');
 }
 
 function removeEvent(id) {
@@ -512,7 +612,7 @@ function removeEvent(id) {
 function selectSuggestCity(city) {
   suggestCity = city;
   ['cph','bud','vie','prg'].forEach(function(c) {
-    document.getElementById('sbtn-'+c).className = 'city-btn' + (c === city ? ' active-'+c : '');
+    document.getElementById('sbtn-'+c).className = 'city-sel-btn' + (c === city ? ' sel-'+c : '');
   });
   document.getElementById('suggest-gen-btn').disabled = false;
   document.getElementById('suggest-output').innerHTML = '';
@@ -524,25 +624,21 @@ function generateSuggestions() {
   var btn = document.getElementById('suggest-gen-btn');
   var out = document.getElementById('suggest-output');
   btn.disabled = true;
-  out.innerHTML = '<div class="ai-loading"><div class="dot-pulse"><span></span><span></span><span></span></div> Asking Claude for ' + meta.name + ' picks...</div>';
+  out.innerHTML = '<div class="ai-loading"><div class="dots"><span></span><span></span><span></span></div> Getting ' + meta.name + ' recommendations...</div>';
   var prompt = 'You are a travel expert. Give 8-10 specific, highly-rated recommendations for a family of 4 visiting ' + meta.name + ' for 3-4 days in early August 2026. Mix: must-see sights, hidden gems, restaurants (flag gluten-free friendly ones - one traveler has celiac disease), and evening activities. For each: name, 1-2 sentence description, category (Food / Sight / Activity / Evening), one practical tip. Format as clean HTML using <strong> for names only. No markdown, no intro paragraph, just the list.';
   fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      model: 'claude-sonnet-4-20250514',
-      max_tokens: 1000,
-      messages: [{ role: 'user', content: prompt }]
-    })
+    body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, messages: [{ role:'user', content: prompt }] })
   })
   .then(function(r) { return r.json(); })
   .then(function(data) {
     var text = (data.content || []).map(function(b) { return b.text || ''; }).join('');
-    out.innerHTML = '<div class="ai-response">' + text + '</div>';
+    out.innerHTML = '<div class="ai-result">' + text + '</div>';
     btn.disabled = false;
   })
   .catch(function() {
-    out.innerHTML = '<div class="ai-response" style="color:var(--danger)">Error fetching suggestions. Try again.</div>';
+    out.innerHTML = '<div class="ai-result" style="color:var(--danger)">Error. Try again.</div>';
     btn.disabled = false;
   });
 }
