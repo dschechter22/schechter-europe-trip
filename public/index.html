@@ -203,13 +203,19 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
 .gen-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent-light); color: var(--accent); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 0.78rem; font-weight: 500; cursor: pointer; transition: all 0.15s; }
 .gen-btn:hover:not(:disabled) { background: var(--accent); color: white; }
 .gen-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.ai-loading { display: flex; gap: 0.5rem; align-items: center; padding: 1.25rem; color: var(--text3); font-size: 0.78rem; }
-.dots { display: flex; gap: 4px; }
-.dots span { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); animation: blink 1.2s ease-in-out infinite; }
-.dots span:nth-child(2) { animation-delay: 0.2s; }
-.dots span:nth-child(3) { animation-delay: 0.4s; }
-.ai-result { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; font-size: 0.8rem; line-height: 1.7; color: var(--text2); box-shadow: var(--shadow); }
-.ai-result strong { color: var(--text); font-weight: 600; }
+.sug-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.75rem; }
+.sug-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem; box-shadow: var(--shadow); transition: border-color 0.15s, box-shadow 0.15s; }
+.sug-card:hover { border-color: var(--border2); box-shadow: var(--shadow-md); }
+.sug-num { font-size: 0.62rem; font-weight: 600; font-family: "JetBrains Mono", monospace; color: var(--text3); margin-bottom: 0.3rem; }
+.sug-name { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+.sug-desc { font-size: 0.75rem; color: var(--text2); line-height: 1.55; margin-bottom: 0.4rem; }
+.sug-cat { font-size: 0.62rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 3px; display: inline-block; }
+.cat-food { background: #FFF0F6; color: #9D174D; }
+.cat-sight { background: var(--cph-bg); color: var(--cph); }
+.cat-activity { background: var(--vie-bg); color: var(--vie); }
+.cat-evening { background: var(--prg-bg); color: var(--prg); }
+.cat-gf { background: var(--vie-bg); color: var(--vie); margin-left: 0.3rem; }
+[data-theme="dark"] .cat-food { background: #2D0A1E; color: #F9A8D4; }
 
 /* MODAL */
 .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: center; justify-content: center; padding: 1rem; backdrop-filter: blur(2px); }
@@ -313,14 +319,13 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
   </div>
 
   <div id="tab-suggestions" class="view">
-    <div class="section-label">Travel suggestions by city</div>
+    <div class="section-label">Top things to do</div>
     <div class="city-selector">
-      <button class="city-sel-btn" id="sbtn-cph" onclick="selectSuggestCity('cph')">&#127465;&#127472; Copenhagen</button>
+      <button class="city-sel-btn active-cph" id="sbtn-cph" onclick="selectSuggestCity('cph')">&#127465;&#127472; Copenhagen</button>
       <button class="city-sel-btn" id="sbtn-bud" onclick="selectSuggestCity('bud')">&#127469;&#127482; Budapest</button>
       <button class="city-sel-btn" id="sbtn-vie" onclick="selectSuggestCity('vie')">&#127462;&#127481; Vienna</button>
       <button class="city-sel-btn" id="sbtn-prg" onclick="selectSuggestCity('prg')">&#127464;&#127487; Prague</button>
     </div>
-    <button class="gen-btn" id="suggest-gen-btn" onclick="generateSuggestions()" disabled>&#10024; Generate suggestions</button>
     <div id="suggest-output" style="margin-top:1rem;"></div>
   </div>
 
@@ -362,7 +367,98 @@ body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-
 var API = '/api/events';
 var allEvents = [];
 var editingId = null;
-var suggestCity = null;
+var suggestCity = 'cph';
+
+var SUGGESTIONS = {
+  cph: [
+    { name: "Tivoli Gardens", cat: "Activity", desc: "One of the world's oldest amusement parks, beautifully lit at night with rides, gardens, and live music. Worth visiting both day and evening.", gf: false },
+    { name: "Nyhavn", cat: "Sight", desc: "Iconic 17th-century waterfront canal lined with colorful townhouses, boats, and outdoor restaurants. Best explored on a canal boat tour.", gf: false },
+    { name: "The Little Mermaid", cat: "Sight", desc: "The famous bronze statue by the waterside at Langelinie. Small but iconic — combine with a walk along the harbor.", gf: false },
+    { name: "Rosenborg Castle", cat: "Sight", desc: "Stunning Renaissance castle housing the Danish crown jewels. The surrounding King's Garden is perfect for a picnic.", gf: false },
+    { name: "Torvehallerne", cat: "Food", desc: "Copenhagen's premier covered food market with fresh produce, smørrebrød, coffee, and local specialties. Many stalls are naturally GF-friendly.", gf: true },
+    { name: "Smørrebrød at Aamanns", cat: "Food", desc: "The definitive open-faced sandwich experience. Aamanns is known for high quality and can accommodate GF requests — call ahead.", gf: true },
+    { name: "Christiansborg Palace", cat: "Sight", desc: "Home to the Danish Parliament. Climb the tower for the best free panoramic view of Copenhagen.", gf: false },
+    { name: "Street Food on Paper Island", cat: "Food", desc: "Copenhagen Street Food market on Papirøen with dozens of food stalls in a converted warehouse. Great variety, easy GF options.", gf: true },
+    { name: "The National Museum of Denmark", cat: "Sight", desc: "Outstanding free museum covering Danish history from Viking age through modern times. Easy half-day visit.", gf: false },
+    { name: "Freetown Christiania", cat: "Activity", desc: "Unique self-governing commune with art, music, and alternative culture. Fascinating and unlike anything else in Europe.", gf: false },
+    { name: "Designmuseum Danmark", cat: "Sight", desc: "World-class collection of Danish and international design, fashion, and applied arts in a beautiful 18th-century hospital.", gf: false },
+    { name: "Bike the City", cat: "Activity", desc: "Copenhagen is the world's most bike-friendly city. Rent bikes and explore the city like locals do — flat, well-marked lanes everywhere.", gf: false },
+    { name: "Canal Boat Tour", cat: "Activity", desc: "Hop-on hop-off canal tours give a completely different perspective on the city. GoBoat lets you self-pilot a solar boat.", gf: false },
+    { name: "Louisiana Museum of Modern Art", cat: "Sight", desc: "45 min north of the city, this world-class museum sits dramatically on the coast with stunning sea views. Worth the day trip.", gf: false },
+    { name: "Statens Museum for Kunst", cat: "Sight", desc: "Denmark's national gallery with European art spanning 700 years. Free entry, never crowded.", gf: false },
+    { name: "Kødbyens (Meatpacking District)", cat: "Evening", desc: "Copenhagen's coolest nightlife and dining neighborhood, especially on weekends. Bar hopping and late dinner in converted slaughterhouses.", gf: false },
+    { name: "Cofoco", cat: "Food", desc: "Excellent value set-menu Danish restaurant in Vesterbro. Known for accommodating dietary needs including GF with advance notice.", gf: true },
+    { name: "Superkilen Park", cat: "Activity", desc: "Wild urban park designed by Bjarke Ingels Group featuring objects collected from 60 countries. Architecturally fascinating.", gf: false },
+    { name: "Amelie Wine Bar", cat: "Evening", desc: "Intimate wine bar near Kongens Nytorv with excellent natural wines and small plates. Perfect evening stop.", gf: false },
+    { name: "Assistens Cemetery", cat: "Activity", desc: "Hans Christian Andersen and Søren Kierkegaard are buried here. Locals use it as a park — peaceful and surprisingly beautiful.", gf: false }
+  ],
+  bud: [
+    { name: "Széchenyi Thermal Baths", cat: "Activity", desc: "Budapest's largest and most famous thermal bath complex, housed in a stunning neo-baroque building in City Park. Go early to avoid crowds.", gf: false },
+    { name: "Fisherman's Bastion", cat: "Sight", desc: "Fairy-tale neo-Gothic terrace on the Buda side with the best panoramic views of the Parliament and Danube. Free to walk around.", gf: false },
+    { name: "Hungarian Parliament Building", cat: "Sight", desc: "One of Europe's most spectacular buildings — book a guided interior tour in advance. The riverside view at night is unmissable.", gf: false },
+    { name: "Ruin Bars in the Jewish Quarter", cat: "Evening", desc: "Szimpla Kert is the original and most famous. These bars built in crumbling buildings are uniquely Budapest and unforgettable.", gf: false },
+    { name: "Central Market Hall", cat: "Food", desc: "Grand 19th-century market hall with fresh produce, Hungarian paprika, sausages, and street food. Upper floor has sit-down langos stalls.", gf: false },
+    { name: "Buda Castle & Castle Hill", cat: "Sight", desc: "Take the funicular up to explore the castle complex, galleries, and cobblestone streets of the Castle District. Half a day minimum.", gf: false },
+    { name: "Gerbeaud Café", cat: "Food", desc: "Budapest's most famous 19th-century coffeehouse on Vörösmarty Square. Try the Esterházy cake. Historic atmosphere worth the price.", gf: false },
+    { name: "Gellért Thermal Baths", cat: "Activity", desc: "Art Nouveau masterpiece thermal bath inside the Gellért Hotel. More elegant than Széchenyi, with an outdoor wave pool in summer.", gf: false },
+    { name: "Danube River Cruise", cat: "Activity", desc: "Evening cruise on the Danube is one of the great European experiences. The Chain Bridge and Parliament lit up at night is stunning.", gf: false },
+    { name: "Great Synagogue on Dohány Street", cat: "Sight", desc: "The largest synagogue in Europe and a deeply moving site. The adjacent memorial garden is not to be missed.", gf: false },
+    { name: "Borkonyha Winekitchen", cat: "Food", desc: "Michelin-starred Hungarian restaurant with an extraordinary wine list. GF-friendly menu available. Book weeks ahead.", gf: true },
+    { name: "Heroes' Square & City Park", cat: "Sight", desc: "Massive millennium monument with statues of Hungarian leaders. The surrounding park has the lake, Vajdahunyad Castle, and the baths.", gf: false },
+    { name: "Hungarian State Opera House", cat: "Evening", desc: "One of the most beautiful opera houses in Europe. Evening performances are affordable and spectacular even if opera isn't your thing.", gf: false },
+    { name: "Andrássy Avenue", cat: "Activity", desc: "Budapest's grand Champs-Élysées, lined with embassies and mansions. Walk the full length from the opera house to Heroes' Square.", gf: false },
+    { name: "Karaván Street Food Court", cat: "Food", desc: "Outdoor street food park next to Szimpla Kert with rotating trucks. Casual, cheap, and fun. Several GF-friendly options.", gf: true },
+    { name: "Memento Park", cat: "Sight", desc: "Open-air museum of communist-era statues removed from Budapest after 1989. Eerie and fascinating slice of Cold War history.", gf: false },
+    { name: "Gellért Hill & Citadel", cat: "Activity", desc: "Hike or taxi up for the best views in the city. The Liberation Monument and citadel walls are dramatic.", gf: false },
+    { name: "Károlyi Garden", cat: "Activity", desc: "Quiet, beautiful baroque garden in the heart of the Inner City. Perfect for a morning coffee break away from tourists.", gf: false },
+    { name: "Tophegyi Arborétum", cat: "Activity", desc: "Hidden botanical garden on the Buda hills. Locals only — peaceful escape from the city with city views.", gf: false },
+    { name: "New York Café", cat: "Food", desc: "Possibly the world's most ornate café, now inside a luxury hotel. Overpriced but the interior is genuinely jaw-dropping. Worth one visit.", gf: false }
+  ],
+  vie: [
+    { name: "Schönbrunn Palace & Gardens", cat: "Sight", desc: "The Habsburg imperial summer residence with 1,441 rooms and vast formal gardens. Climb to the Gloriette for the best city view.", gf: false },
+    { name: "Kunsthistorisches Museum", cat: "Sight", desc: "One of the world's great art museums housed in a palace. The Vermeer, Raphael, and Bruegel collections alone are worth the trip.", gf: false },
+    { name: "St. Stephen's Cathedral", cat: "Sight", desc: "Vienna's Gothic masterpiece at the center of the city. Climb the South Tower for views, or take the catacombs tour.", gf: false },
+    { name: "Café Central", cat: "Food", desc: "Vienna's grandest coffeehouse, where Freud and Trotsky once sat. The architecture is as important as the coffee. GF Torte available.", gf: true },
+    { name: "Belvedere Palace & Museum", cat: "Sight", desc: "Two baroque palaces facing each other across formal gardens. The Upper Belvedere houses Klimt's The Kiss — unmissable.", gf: false },
+    { name: "Naschmarkt", cat: "Food", desc: "Vienna's famous open-air market stretching 1.5km. Fresh produce, international food stalls, and Saturday flea market. Many GF options.", gf: true },
+    { name: "Vienna State Opera", cat: "Evening", desc: "Standing room tickets are just €3-10 and the building is extraordinary. One of the world's top opera houses.", gf: false },
+    { name: "Prater & Riesenrad", cat: "Activity", desc: "Vienna's historic public park with the famous 1897 giant Ferris wheel used in The Third Man. Great for a lazy afternoon.", gf: false },
+    { name: "Musikverein", cat: "Evening", desc: "Home of the Vienna Philharmonic and one of the world's finest concert halls. Check for summer performances.", gf: false },
+    { name: "MuseumsQuartier", cat: "Activity", desc: "Huge cultural complex with the Leopold Museum (Schiele, Klimt), MUMOK modern art, and great outdoor seating in the courtyard.", gf: false },
+    { name: "Heuriger Wine Tavern in Grinzing", cat: "Evening", desc: "Authentic Viennese wine taverns on the outskirts serving local Grüner Veltliner and cold buffets. Take tram D to Nussdorf.", gf: false },
+    { name: "Sigmund Freud Museum", cat: "Sight", desc: "Freud's original apartment and practice where he developed psychoanalysis. Smaller but fascinating and well-curated.", gf: false },
+    { name: "Spanish Riding School", cat: "Activity", desc: "Watch Lipizzan stallions perform classical dressage in the baroque Winter Riding School. Book tickets well in advance.", gf: false },
+    { name: "Albertina Museum", cat: "Sight", desc: "Exceptional graphic arts collection including the world's largest Dürer collection, plus major impressionist and modern works.", gf: false },
+    { name: "Steirereck im Stadtpark", cat: "Food", desc: "One of Vienna's best restaurants, set in a beautiful park pavilion. GF menu available. Lunch is more affordable than dinner.", gf: true },
+    { name: "Vienna Woods Hike", cat: "Activity", desc: "Take tram 38 to the end of the line and hike through the Wienerwald. Locals' favorite escape, with wine taverns at the end.", gf: false },
+    { name: "Augustinerkeller", cat: "Evening", desc: "Historic wine cellar beneath the Albertina, serving Austrian wines and hearty food in a vaulted Habsburg cellar since 1857.", gf: false },
+    { name: "Demel Confectionery", cat: "Food", desc: "Vienna's most famous pastry shop and former imperial court supplier. Try the Sachertorte debate firsthand (vs. Hotel Sacher).", gf: false },
+    { name: "Burgtheater", cat: "Evening", desc: "One of Europe's most important German-language theaters. The building tour alone is worthwhile even without a performance.", gf: false },
+    { name: "Ringstrasse Architecture Walk", cat: "Activity", desc: "Self-guided walk along the grand boulevard Franz Joseph built in the 1860s: Parliament, City Hall, Opera House, museums all in one sweep.", gf: false }
+  ],
+  prg: [
+    { name: "Prague Castle", cat: "Sight", desc: "The largest ancient castle complex in the world, housing St. Vitus Cathedral, royal palaces, and Golden Lane. Allow a full morning.", gf: false },
+    { name: "Charles Bridge at Dawn", cat: "Sight", desc: "Prague's iconic medieval stone bridge is magical before the crowds arrive. Get there before 7am for photos without tourists.", gf: false },
+    { name: "Old Town Square & Astronomical Clock", cat: "Sight", desc: "The medieval heart of Prague with the 600-year-old orloj striking the hour. Crowds gather at the top of each hour.", gf: false },
+    { name: "Josefov (Jewish Quarter)", cat: "Sight", desc: "Six synagogues and a haunting medieval cemetery tell the story of Prague's Jewish community. One of Europe's most important Jewish heritage sites.", gf: false },
+    { name: "Lokál", cat: "Food", desc: "The best traditional Czech food in the city — svíčková, goulash, and perfectly poured Pilsner Urquell. Always packed; reserve ahead.", gf: false },
+    { name: "Petřín Hill & Lookout Tower", cat: "Activity", desc: "Take the funicular up and walk through orchards and gardens to a mini Eiffel Tower with views across the entire city.", gf: false },
+    { name: "Vinohrady Neighborhood", cat: "Activity", desc: "Prague's most livable and beautiful neighborhood, full of art nouveau buildings, wine bars, and great restaurants. Perfect for wandering.", gf: false },
+    { name: "DOX Centre for Contemporary Art", cat: "Sight", desc: "Excellent modern art museum in a converted factory in Holešovice. One of Central Europe's best contemporary art spaces.", gf: false },
+    { name: "Café Savoy", cat: "Food", desc: "Beautifully restored 19th-century café with ornate ceilings in Malá Strana. Exceptional breakfast and brunch. GF options available.", gf: true },
+    { name: "Vltava River Pedal Boats", cat: "Activity", desc: "Rent a pedal boat on the Vltava for a completely different view of the castle and Old Town. Cheap and underrated.", gf: false },
+    { name: "Lokal Dlouhááá", cat: "Food", desc: "Sister restaurant to Lokál, even better Czech classics in a beautiful restored space. GF options marked on menu.", gf: true },
+    { name: "Vyšehrad", cat: "Sight", desc: "Dramatic hilltop fortress and cemetery with Dvořák's grave, and the best views of the Vltava. Far fewer tourists than the Castle.", gf: false },
+    { name: "Prague Beer Museum", cat: "Evening", desc: "30 Czech beers on tap in a cellar bar in Old Town. Not a museum — just an excellent bar. Self-service via beer meters.", gf: false },
+    { name: "Letná Park & Beer Garden", cat: "Activity", desc: "Massive hilltop park where locals go for evening walks, skateboarding, and the classic Letná beer garden with city views.", gf: false },
+    { name: "Trdelník — skip it", cat: "Food", desc: "The chimney cakes sold everywhere are a tourist trap with no Czech tradition. Head to Eska or Manifesto Market for real local street food.", gf: false },
+    { name: "Eska", cat: "Food", desc: "Prague's best modern Czech restaurant in a beautifully converted factory. Outstanding GF-friendly menu and exceptional sourdough bread.", gf: true },
+    { name: "Strahov Monastery Brewery", cat: "Evening", desc: "Atmospheric monastic brewery producing St. Norbert beer since the 12th century. The terrace has sweeping city views.", gf: false },
+    { name: "Alfons Mucha Museum", cat: "Sight", desc: "Dedicated to the art nouveau master whose posters defined a generation. Small, well-curated, and less crowded than the big museums.", gf: false },
+    { name: "Black Light Theatre", cat: "Evening", desc: "Uniquely Czech theatrical form using UV light and fluorescent costumes. Cheesy but genuinely fun for a mixed-age family group.", gf: false },
+    { name: "Wenceslas Square at Night", cat: "Evening", desc: "The grand boulevard at the center of modern Prague is worth a nighttime walk. The Museum at the top and the cafés below tell modern Czech history.", gf: false }
+  ]
+};
 
 var CITY_META = {
   cph: { name:'Copenhagen', color:'var(--cph)', bg:'var(--cph-bg)', badge:'badge-cph', dates:'Aug 1-4' },
@@ -420,6 +516,7 @@ function loadEvents() {
       setSyncStatus('ok', 'Synced ' + new Date().toLocaleTimeString());
       renderCalendar();
       renderEvents();
+      renderSuggestions();
     })
     .catch(function() { setSyncStatus('err', 'Could not connect'); });
 }
@@ -649,33 +746,26 @@ function selectSuggestCity(city) {
   ['cph','bud','vie','prg'].forEach(function(c) {
     document.getElementById('sbtn-'+c).className = 'city-sel-btn' + (c === city ? ' sel-'+c : '');
   });
-  document.getElementById('suggest-gen-btn').disabled = false;
-  document.getElementById('suggest-output').innerHTML = '';
+  renderSuggestions();
 }
 
-function generateSuggestions() {
-  if (!suggestCity) return;
-  var meta = CITY_META[suggestCity];
-  var btn = document.getElementById('suggest-gen-btn');
+function renderSuggestions() {
   var out = document.getElementById('suggest-output');
-  btn.disabled = true;
-  out.innerHTML = '<div class="ai-loading"><div class="dots"><span></span><span></span><span></span></div> Getting ' + meta.name + ' recommendations...</div>';
-  var prompt = 'You are a travel expert. Give 8-10 specific, highly-rated recommendations for a family of 4 visiting ' + meta.name + ' for 3-4 days in early August 2026. Mix: must-see sights, hidden gems, restaurants (flag gluten-free friendly ones - one traveler has celiac disease), and evening activities. For each: name, 1-2 sentence description, category (Food / Sight / Activity / Evening), one practical tip. Format as clean HTML using <strong> for names only. No markdown, no intro paragraph, just the list.';
-  fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, messages: [{ role:'user', content: prompt }] })
-  })
-  .then(function(r) { return r.json(); })
-  .then(function(data) {
-    var text = (data.content || []).map(function(b) { return b.text || ''; }).join('');
-    out.innerHTML = '<div class="ai-result">' + text + '</div>';
-    btn.disabled = false;
-  })
-  .catch(function() {
-    out.innerHTML = '<div class="ai-result" style="color:var(--danger)">Error. Try again.</div>';
-    btn.disabled = false;
-  });
+  var items = SUGGESTIONS[suggestCity] || [];
+  var catClass = { Food:'cat-food', Sight:'cat-sight', Activity:'cat-activity', Evening:'cat-evening' };
+  var html = '<div class="sug-grid">';
+  for (var i = 0; i < items.length; i++) {
+    var s = items[i];
+    html += '<div class="sug-card">';
+    html += '<div class="sug-num">' + String(i+1).padStart(2,'0') + '</div>';
+    html += '<div class="sug-name">' + s.name + '</div>';
+    html += '<div class="sug-desc">' + s.desc + '</div>';
+    html += '<span class="sug-cat ' + (catClass[s.cat]||'cat-activity') + '">' + s.cat + '</span>';
+    if (s.gf) html += '<span class="sug-cat cat-gf">GF Friendly</span>';
+    html += '</div>';
+  }
+  html += '</div>';
+  out.innerHTML = html;
 }
 
 loadEvents();
